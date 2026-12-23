@@ -314,7 +314,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .q-track::-webkit-scrollbar{display:none}.q-track>figure{scroll-snap-align:start;min-width:0}
 .q-dots{display:flex;justify-content:center;gap:10px;margin-top:36px}.q-dots[hidden]{display:none}
 .q-dots button{width:6px;height:6px;padding:0;border:0;border-radius:50%;background:rgba(20,20,19,.22);cursor:pointer;transition:background .2s,transform .2s}
-.q-dots button.on{background:var(--blue);transform:scale(1.25)}
+.q-dots button.on{background-color:var(--blue);transform:scale(1.25)}
 @media(prefers-reduced-motion:reduce){.q-track{scroll-behavior:auto}}
 .quotes figure{margin:0;border-top:1px solid currentColor;padding-top:22px}
 .quotes blockquote{margin:0 0 18px;font-size:clamp(20px,1.8vw,26px);line-height:1.3;font-weight:300}
@@ -360,6 +360,25 @@ html.mf-on,html.mf-on body{overflow:hidden}
 .resteta-palette span{font-size:13px;opacity:.75;margin-top:4px}
 .case .resteta-guide{max-width:820px;margin-left:auto;margin-right:auto}
 @media(max-width:800px){.resteta-logos{grid-template-columns:1fr}.resteta-palette{grid-template-columns:1fr 1fr}}
+/* Resteta launch campaign */
+.case .rc figure{margin:0;background:transparent;aspect-ratio:auto;height:auto;overflow:visible}
+.case .rc figure img{display:block;width:100%;object-fit:cover;border-radius:6px}
+.case .rc figcaption{position:static;margin-top:12px;padding:0;background:none;color:#c9c3b9;font-size:15px;line-height:1.4;max-width:42ch}
+.case .rc-text{margin-top:0;margin-bottom:0}
+.rc-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:28px clamp(20px,3vw,48px);margin-top:clamp(50px,6vw,90px);padding-top:clamp(22px,2.6vw,34px);border-top:1px solid rgba(255,255,255,.18)}
+.rc-stats p{font-size:clamp(40px,4.6vw,68px);font-weight:var(--thin);line-height:1;letter-spacing:-.03em}.rc-stats em{font-family:var(--serif);font-style:italic;color:var(--electric);font-variant-numeric:lining-nums}
+.rc-stats span{display:block;margin-top:12px;max-width:30ch;color:#c9c3b9;font-size:15px;line-height:1.4}
+@media(max-width:700px){.rc-stats{grid-template-columns:1fr}}
+.rc-two.rc-print{grid-template-columns:1.492fr .4717fr}.case .rc-two.rc-print img{aspect-ratio:1434/961}.case .rc-two.rc-print figure:nth-child(2) img{aspect-ratio:1101/2334}
+@media(max-width:700px){.rc-two.rc-print{grid-template-columns:1fr}.rc-two.rc-print figure:nth-child(2){max-width:240px}}
+.rc-two,.rc-posts,.rc-reels{display:grid;gap:clamp(20px,2vw,28px) clamp(12px,1.5vw,20px);margin-top:16px}
+.rc-two{grid-template-columns:1fr 1fr}.case .rc-two img{aspect-ratio:3/2}.case .rc-posts.rc-floor img{aspect-ratio:2/3}.case .rc-posts.rc-floor figure:nth-child(2) img{object-position:50% 0}
+.rc-posts{grid-template-columns:repeat(3,1fr)}.case .rc-posts img{aspect-ratio:2552/3200}
+.rc-reels{grid-template-columns:repeat(4,1fr)}.case .rc-reels img,.rc-reels .film{aspect-ratio:9/16;height:auto}
+.rc-reels .film{border-radius:6px}.rc-reels .film img{filter:brightness(.88)}
+.rc-reels .film .play{width:60px;height:60px;margin:-30px 0 0 -30px}.rc-reels .film .play:after{left:24px;top:19px;border-left-width:15px;border-top-width:10.5px;border-bottom-width:10.5px}
+@media(max-width:900px){.rc-reels{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.rc-two{grid-template-columns:1fr}.rc-posts{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.rc-posts::-webkit-scrollbar{display:none}.rc-posts figure{flex:0 0 80%;scroll-snap-align:start}}
 .case .azarian-grid{grid-template-columns:1fr 1fr}.case .azarian-grid figure{aspect-ratio:auto;background:transparent}.case .azarian-grid img{aspect-ratio:9/5;object-fit:cover;border-radius:6px}
 .why-a{margin-top:16px;display:grid;grid-template-columns:1fr 1.6fr;gap:clamp(24px,4vw,64px);align-items:center;padding:clamp(28px,4vw,56px);border-radius:8px;background:radial-gradient(120% 140% at 0% 100%,#0e6f78 0%,#12427a 45%,#0d2a52 100%)}
 .why-a h3{font-weight:300;font-size:clamp(48px,7vw,110px);line-height:.95;letter-spacing:-.02em;color:#fff}
@@ -939,9 +958,10 @@ a.wcard:hover .wcover img{transform:scale(1.035)}
 <section class="quotes reveal" aria-label="What clients say">
   <div class="q-head"><span class="caps">What they say</span><div class="q-nav" hidden><button type="button" class="q-prev" aria-label="Previous quotes">&larr;</button><button type="button" class="q-next" aria-label="Next quotes">&rarr;</button></div></div>
   <div class="q-track" id="qTrack" tabindex="0" aria-label="Quotes, scroll sideways">
+  <figure><blockquote>&ldquo;I&rsquo;ve had the pleasure of working with Nar&eacute; over the years, from developing our investor pitch decks to collaborating on marketing projects at Orders.co. Her experience as a founder gives her a unique ability to understand both the vision behind a business and the practical challenges of bringing it to life.&rdquo;</blockquote><figcaption class="caps"><img class="q-face" src="img/people/arsen.jpg" alt="" loading="lazy" width="40" height="40"><span>Arsen Stepanyan, co-founder and CEO of Orders.co</span></figcaption></figure>
+  <figure><blockquote>&ldquo;Working with Nar&eacute; during the creation and launch of Cifora, I particularly appreciated her ability to shape not only our visual identity, but also our brand language and communication. She has a remarkable ability to translate a company&rsquo;s vision and philosophy into a distinctive, coherent brand.&rdquo;</blockquote><figcaption class="caps"><img class="q-face" src="img/people/levon.jpg" alt="" loading="lazy" width="40" height="40"><span>Levon Hovhannisyan, co-founder and CTO of Cifora, 2025</span></figcaption></figure>
   <figure><blockquote>&ldquo;I&rsquo;ve spent a lot of time with tech startups in Armenia and across the world. You have one of the best, if not the best, understanding of your validated target customer.&rdquo;</blockquote><figcaption class="caps"><img class="q-face" src="img/people/sidney.jpg" alt="" loading="lazy" width="40" height="40"><span>Sidney Minassian, founder and CEO of GTM.io &middot; on Embry Tech, 2018</span></figcaption></figure>
   <figure><blockquote>&ldquo;Nar&eacute; has been an incredible champion by opening doors, making introductions, and creating a community that wants to see Armenian founders succeed. Nar&eacute; and the AICA community believed in our vision early and took the time to understand what we&rsquo;re building.&rdquo;</blockquote><figcaption class="caps"><img class="q-face" src="img/people/alik.jpg" alt="" loading="lazy" width="40" height="40"><span>Alik Christianian, founder and CEO of REWRITE &middot; on AICA, 2026</span></figcaption></figure>
-  <figure><blockquote>&ldquo;Working with Nar&eacute; during the creation and launch of Cifora, I particularly appreciated her ability to shape not only our visual identity, but also our brand language and communication. She has a remarkable ability to translate a company&rsquo;s vision and philosophy into a distinctive, coherent brand.&rdquo;</blockquote><figcaption class="caps"><img class="q-face" src="img/people/levon.jpg" alt="" loading="lazy" width="40" height="40"><span>Levon Hovhannisyan, co-founder and CTO of Cifora, 2025</span></figcaption></figure>
   </div>
   <div class="q-dots" hidden></div>
   <!-- To add a quote: paste one more <figure> inside .q-track. Arrows and dots appear by themselves from the 4th quote. -->
@@ -1465,7 +1485,7 @@ a.wcard:hover .wcover img{transform:scale(1.035)}
   <div class="case-head reveal">
     <span class="caps">2026</span>
     <h2><img class="logo logo-cifora logo-resteta" src="img/resteta/logo-en-white.svg" alt="Resteta, your share of real estate"></h2>
-    <p>Naming and brand identity for a shared real estate ownership company in Armenia.</p>
+    <p>Naming, brand identity, the launch campaign and the expo booth for a shared real estate ownership company in Armenia.</p>
   </div>
   <div class="did reveal">
     <span class="caps">What I did</span>
@@ -1473,11 +1493,14 @@ a.wcard:hover .wcover img{transform:scale(1.035)}
     <li><span class="n caps">01</span><b>Naming</b><span class="v">Named in 4 days: restate, real estate, restart.</span></li>
     <li><span class="n caps">02</span><b>Logo</b><span class="v">An Armenian Ռ that reads like an apartment plan, and works in both languages.</span></li>
     <li><span class="n caps">03</span><b>Brand identity</b><span class="v">The visual system for shared real estate ownership.</span></li>
+    <li><span class="n caps">04</span><b>Launch campaign</b><span class="v">Planned and executed, from the visuals to the videos.</span></li>
+    <li><span class="n caps">05</span><b>Booth</b><span class="v">1 square metre, the smallest one at TOON EXPO.</span></li>
+    <li><span class="n caps">06</span><b>Print</b><span class="v">Business card and flyers.</span></li>
     </ol>
   </div>
   <figure class="case-hero reveal"><img src="img/resteta/moodboard.jpg" alt="Resteta brand world: tuff, terracotta, floor plans and architecture" loading="lazy"></figure>
   <div class="case-text reveal">
-    <div><span class="caps">My part</span><p>I <em>named</em> it and <em>built</em> the brand: the symbol, the identity in English and Armenian, the colours, the type and the imagery.</p></div>
+    <div><span class="caps">My part</span><p>I <em>named</em> it and <em>built</em> the brand: the symbol, the identity in English and Armenian, the colours, the type and the imagery. Then I planned and executed the whole digital <em>campaign</em>, and designed the <em>booth</em>.</p></div>
     <div><span class="caps ctx">The company</span><p>Shared ownership of real estate: you buy a share of a property, not the whole building.</p></div>
   </div>
   <div class="case-text reveal second">
@@ -1497,6 +1520,52 @@ a.wcard:hover .wcover img{transform:scale(1.035)}
     <div style="background:#FFBAAA;color:#16181F"><b>Pink Tuff</b><span>Armenian heritage</span></div>
     <div style="background:#FFFFFF;color:#16181F"><b>White</b><span>Clarity and openness</span></div>
   </div>
+  <section class="rc">
+    <div class="aga-part reveal"><span class="caps">Launch campaign<br>October to December 2026</span><h3>The smallest booth.<br><em>The smallest investment.</em></h3></div>
+    <div class="case-text reveal rc-text">
+      <div><span class="caps">The idea</span><p>You can own a piece of real estate from 10,000 AMD, about $25. So <em>small</em> became the message.</p></div>
+      <div><span class="caps ctx">The launch</span><p>Resteta went live at TOON EXPO, a real estate expo in Yerevan, from the smallest booth there. The campaign led people to it.</p></div>
+    </div>
+    <div class="rc-stats reveal">
+      <div><p><em>1 m&sup2;</em></p><span>the whole booth, at an expo with 40K+ visitors</span></div>
+      <div><p>0 to 70K+</p><span>views in the first two months, organic and paid, on a new Instagram account</span></div>
+      <div><p>22K+</p><span>viewers in November, with the peak on the expo days</span></div>
+    </div>
+
+    <p class="caps deck-label reveal">Key visual</p>
+    <div class="rc-two reveal">
+      <figure><img src="img/resteta/campaign/idea.jpg" alt="Early version: the Resteta symbol built from apartment photos, with one slice going into a wallet" loading="lazy"><figcaption>Early version. The logo becomes a building, and one slice goes into your wallet.</figcaption></figure>
+      <figure><img src="img/resteta/campaign/key-visual.jpg" alt="Final key visual: a glass apartment building, with one slice going into a leather wallet" loading="lazy"><figcaption>Final. The same idea, ready for the launch.</figcaption></figure>
+    </div>
+
+    <p class="caps deck-label reveal">Launch posts</p>
+    <div class="rc-posts reveal" tabindex="0" role="group" aria-label="Launch posts">
+      <figure><img src="img/resteta/campaign/post-1.jpg" alt="Launch post in Armenian: a piece of real estate, from 10,000 drams" loading="lazy"><figcaption>&ldquo;A piece of real estate, from 10,000 drams.&rdquo;</figcaption></figure>
+      <figure><img src="img/resteta/campaign/post-2.jpg" alt="Launch post in Armenian: how shared ownership works" loading="lazy"><figcaption>How it works: many investors, small amounts, shared properties.</figcaption></figure>
+      <figure><img src="img/resteta/campaign/post-3.jpg" alt="Launch post in Armenian: Resteta co-founders Sargis Karapetyan and Arthur Mikaelyan" loading="lazy"><figcaption>The people behind it, by name.</figcaption></figure>
+    </div>
+
+    <p class="caps deck-label reveal">Reels</p>
+    <div class="rc-reels reveal">
+      <figure><button class="film" type="button" data-src="video/resteta-questions.mp4" aria-label="Play: Resteta reel, answering the first questions"><img src="img/resteta/campaign/reel-questions.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></button><figcaption>People sent questions. The founder goes on radio to answer them.</figcaption></figure>
+      <figure><button class="film" type="button" data-src="video/resteta-sputnik.mp4" aria-label="Play: Resteta reel, at Sputnik Armenia"><img src="img/resteta/campaign/reel-sputnik.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></button><figcaption>Some things were still unclear, so he explains it again, simpler.</figcaption></figure>
+      <figure><button class="film" type="button" data-src="video/resteta-expo.mp4" aria-label="Play: Resteta reel, how to find the smallest booth"><img src="img/resteta/campaign/reel-expo.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></button><figcaption>The day before launch: how to find the smallest booth at a huge expo.</figcaption></figure>
+      <figure><img src="img/resteta/campaign/interview-format.jpg" alt="Branded vertical frame for a Kentron TV interview" loading="lazy"><figcaption>TV interviews, reframed for the phone in Resteta&rsquo;s own style.</figcaption></figure>
+    </div>
+
+    <p class="caps deck-label reveal">The booth &middot; TOON EXPO, November 13 to 15</p>
+    <div class="rc-posts rc-floor reveal" tabindex="0" role="group" aria-label="The booth at TOON EXPO">
+      <figure><img src="img/resteta/campaign/booth-design.jpg" alt="Booth design: a clear acrylic wall with the Resteta logo, a QR code and a building in terracotta lines" loading="lazy"><figcaption>My design, for 1 square metre.</figcaption></figure>
+      <figure><img src="img/resteta/campaign/booth.jpg" alt="The Resteta booth at TOON EXPO: a narrow glass tower with QR codes, next to the escalators" loading="lazy"><figcaption>Built, right next to the escalators.</figcaption></figure>
+      <figure><img src="img/resteta/campaign/on-camera.jpg" alt="Sargis Karapetyan being filmed inside the Resteta booth" loading="lazy"><figcaption>On camera, from inside it, with the flyer in hand.</figcaption></figure>
+    </div>
+
+    <p class="caps deck-label reveal">Print</p>
+    <div class="rc-two rc-print reveal">
+      <figure><img src="img/resteta/campaign/card.jpg" alt="Resteta business card: the logo, a QR code and the symbol drawn as a floor plan, with one terracotta slice marked your share" loading="lazy"><figcaption>Business card, designed for frosted clear plastic. The terracotta slice is your share.</figcaption></figure>
+      <figure><img src="img/resteta/campaign/flyer.jpg" alt="Back of the Resteta flyer in Armenian: many investors, small amounts, shared properties, two possible sources of income, from 10,000 drams" loading="lazy"><figcaption>Flyer, the back. How it works, at a glance.</figcaption></figure>
+    </div>
+  </section>
 </article>
 </template>
 <template id="case-aua">
@@ -1913,7 +1982,7 @@ const WORK = [
   { slug:'ardean', title:'Ardēan', years:'2014–2016', tags:['build','package','do'], cover:'img/ardean-cover.jpg', c:'var(--yellow)', line:'Armenian art turned into products, a brand and the exhibition Breath. First hire.', case:true },
   { slug:'massive', title:'Massive Events', years:'2026', tags:['package'], cover:'img/massive-hero.jpg', c:'var(--mint)', line:'Branding, visual identity, positioning and landing page strategy.', case:true },
   { slug:'aica', title:'Angel Investor Club of Armenia', years:'2025–now', tags:['build','package','do'], cover:'img/aica/cover.jpg', c:'var(--paper)', line:'Rebrand, messaging, website and all execution. CEO.', case:true },
-  { slug:'resteta', title:'Resteta', years:'2026', tags:['package'], cover:'img/resteta/moodboard.jpg', c:'var(--yellow)', line:'Naming and brand identity for shared real estate ownership.', case:true },
+  { slug:'resteta', title:'Resteta', years:'2026', tags:['package','do'], cover:'img/resteta/moodboard.jpg', c:'var(--yellow)', line:'Naming, brand identity, the launch campaign and the expo booth for shared real estate ownership.', case:true },
 ];
 const TAGS = { all:'All', build:'Build it', package:'Brand it', do:'Execute it' };
 
