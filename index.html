@@ -307,17 +307,18 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .quotes{--qg:clamp(24px,4vw,64px);padding:clamp(70px,9vw,140px) clamp(20px,4vw,48px)}
 .q-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--qg)}
 .q-head .caps{color:var(--grey)}
-.q-nav{display:flex;gap:10px}.q-nav[hidden]{display:none}
-.q-nav button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(20,20,19,.18);background:transparent;color:var(--ink);font-size:17px;cursor:pointer;transition:border-color .2s,opacity .2s}
-.q-nav button:hover{border-color:var(--ink)}.q-nav button:disabled{opacity:.3;cursor:default;border-color:rgba(20,20,19,.18)}
+.q-bar{display:flex;justify-content:center;align-items:center;gap:22px;margin-top:clamp(36px,4vw,56px)}.q-bar[hidden]{display:none}
+.q-prev,.q-next{display:grid;place-items:center;flex:none;width:48px;height:48px;padding:0;border-radius:50%;border:1px solid rgba(20,20,19,.18);background:transparent;color:var(--ink);cursor:pointer;transition:border-color .2s}
+.q-prev:hover,.q-next:hover{border-color:var(--ink)}
 .q-track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 2*var(--qg))/3);gap:var(--qg);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;outline:none}
 .q-track::-webkit-scrollbar{display:none}.q-track>figure{scroll-snap-align:start;min-width:0}
-.q-dots{display:flex;justify-content:center;gap:10px;margin-top:36px}.q-dots[hidden]{display:none}
+.q-dots{display:flex;justify-content:center;gap:10px}
 .q-dots button{width:6px;height:6px;padding:0;border:0;border-radius:50%;background:rgba(20,20,19,.22);cursor:pointer;transition:background .2s,transform .2s}
 .q-dots button.on{background-color:var(--blue);transform:scale(1.25)}
 @media(prefers-reduced-motion:reduce){.q-track{scroll-behavior:auto}}
 .quotes figure{margin:0;border-top:1px solid currentColor;padding-top:22px}
 .quotes blockquote{margin:0 0 18px;font-size:clamp(20px,1.8vw,26px);line-height:1.3;font-weight:300}
+.quotes blockquote em{font-family:var(--serif);font-weight:400;font-style:italic;color:var(--blue)}
 .quotes figcaption{color:var(--grey);display:flex;align-items:center;gap:14px}
 .q-face{width:40px;height:40px;flex:none;border-radius:50%;object-fit:cover;filter:grayscale(1) contrast(1.05)}
 @media(max-width:800px){.q-track{grid-auto-columns:86%}}
@@ -980,15 +981,16 @@ html.lock{overflow:hidden;scrollbar-gutter:stable}
 
 
 <section class="quotes reveal" aria-label="What clients say">
-  <div class="q-head"><span class="caps">What they say</span><div class="q-nav" hidden><button type="button" class="q-prev" aria-label="Previous quotes">&larr;</button><button type="button" class="q-next" aria-label="Next quotes">&rarr;</button></div></div>
+  <div class="q-head"><span class="caps">What they say</span></div>
   <div class="q-track" id="qTrack" tabindex="0" aria-label="Quotes, scroll sideways">
-  <figure><blockquote>&ldquo;I&rsquo;ve had the pleasure of working with Nar&eacute; over the years, from developing our investor pitch decks to collaborating on marketing projects at Orders.co. Her experience as a founder gives her a unique ability to understand both the vision behind a business and the practical challenges of bringing it to life.&rdquo;</blockquote><figcaption class="caps"><img class="q-face" src="img/people/arsen.jpg" alt="" loading="lazy" width="40" height="40"><span>Arsen Stepanyan, co-founder and CEO of Orders.co</span></figcaption></figure>
-  <figure><blockquote>&ldquo;Working with Nar&eacute; during the creation and launch of Cifora, I particularly appreciated her ability to shape not only our visual identity, but also our brand language and communication. She has a remarkable ability to translate a company&rsquo;s vision and philosophy into a distinctive, coherent brand.&rdquo;</blockquote><figcaption class="caps"><img class="q-face" src="img/people/levon.jpg" alt="" loading="lazy" width="40" height="40"><span>Levon Hovhannisyan, co-founder and CTO of Cifora, 2025</span></figcaption></figure>
-  <figure><blockquote>&ldquo;I&rsquo;ve spent a lot of time with tech startups in Armenia and across the world. You have one of the best, if not the best, understanding of your validated target customer.&rdquo;</blockquote><figcaption class="caps"><img class="q-face" src="img/people/sidney.jpg" alt="" loading="lazy" width="40" height="40"><span>Sidney Minassian, founder and CEO of GTM.io &middot; on Embry Tech, 2018</span></figcaption></figure>
-  <figure><blockquote>&ldquo;Nar&eacute; has been an incredible champion by opening doors, making introductions, and creating a community that wants to see Armenian founders succeed. Nar&eacute; and the AICA community believed in our vision early and took the time to understand what we&rsquo;re building.&rdquo;</blockquote><figcaption class="caps"><img class="q-face" src="img/people/alik.jpg" alt="" loading="lazy" width="40" height="40"><span>Alik Christianian, founder and CEO of REWRITE &middot; on AICA, 2026</span></figcaption></figure>
+  <figure><blockquote>&ldquo;I&rsquo;ve had the pleasure of working with Nar&eacute; over the years, from <em>developing our investor pitch decks</em> to collaborating on marketing projects at Orders.co. Her experience as a founder gives her a unique ability to understand both the vision behind a business and the practical challenges of bringing it to life.&rdquo;</blockquote><figcaption class="caps"><img class="q-face" src="img/people/arsen.jpg" alt="" loading="lazy" width="40" height="40"><span>Arsen Stepanyan, co-founder and CEO of Orders.co</span></figcaption></figure>
+  <figure><blockquote>&ldquo;Nar&eacute; took the time to deeply understand what we&rsquo;re building and helped us <em>tell the story with much greater clarity</em>. What sets her apart is a rare combination of strong visual taste, the ability to grasp technical complexity, and the intuition to see things through the eyes of a founder, a customer, and an investor.&rdquo;</blockquote><figcaption class="caps"><img class="q-face" src="img/people/gor.jpg" alt="" loading="lazy" width="40" height="40"><span>Gor Hakobyan, co-founder and CTO of Waveye, 2024 to present</span></figcaption></figure>
+  <figure><blockquote>&ldquo;Working with Nar&eacute; during the creation and launch of Cifora, I particularly appreciated her ability to shape not only our visual identity, but also our brand language and communication. She has a remarkable ability to translate a company&rsquo;s vision and philosophy into <em>a distinctive, coherent brand</em>.&rdquo;</blockquote><figcaption class="caps"><img class="q-face" src="img/people/levon.jpg" alt="" loading="lazy" width="40" height="40"><span>Levon Hovhannisyan, co-founder and CTO of Cifora, 2025</span></figcaption></figure>
+  <figure><blockquote>&ldquo;I&rsquo;ve spent a lot of time with tech startups in Armenia and across the world. You have one of the best, if not the best, <em>understanding of your validated target customer</em>.&rdquo;</blockquote><figcaption class="caps"><img class="q-face" src="img/people/sidney.jpg" alt="" loading="lazy" width="40" height="40"><span>Sidney Minassian, founder and CEO of GTM.io &middot; on Embry Tech, 2018</span></figcaption></figure>
+  <figure><blockquote>&ldquo;Nar&eacute; has been an incredible champion by opening doors, making introductions, and <em>creating a community</em> that wants to see Armenian founders succeed. Nar&eacute; and the AICA community believed in our vision early and took the time to understand what we&rsquo;re building.&rdquo;</blockquote><figcaption class="caps"><img class="q-face" src="img/people/alik.jpg" alt="" loading="lazy" width="40" height="40"><span>Alik Christianian, founder and CEO of REWRITE &middot; on AICA, 2026</span></figcaption></figure>
   </div>
-  <div class="q-dots" hidden></div>
-  <!-- To add a quote: paste one more <figure> inside .q-track. Arrows and dots appear by themselves from the 4th quote. -->
+  <div class="q-bar" hidden><button type="button" class="q-prev" aria-label="Previous quote"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></button><div class="q-dots"></div><button type="button" class="q-next" aria-label="Next quote"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button></div>
+  <!-- To add a quote: paste one more <figure> inside .q-track. Arrows and dots appear by themselves from the 4th quote and run endlessly. Put the one key phrase in <em>. -->
 </section>
 
 <section class="numbers reveal">
@@ -1862,37 +1864,42 @@ const slots = notes.map((n,i)=>{
   return slot;
 });
 setCalls(board);
-/* quotes: arrows and dots only when they do not all fit */
+/* quotes: endless in both directions. The set is copied before and after; when a copy is reached, the track jumps back by exactly one set, which looks identical */
 {
   const tr = document.getElementById('qTrack');
-  if (tr) {
-    const sec = tr.closest('.quotes'), nav = sec.querySelector('.q-nav'), dots = sec.querySelector('.q-dots');
-    const prev = sec.querySelector('.q-prev'), next = sec.querySelector('.q-next');
-    const figs = [...tr.querySelectorAll('figure')];
-    const step = () => figs[1] ? figs[1].offsetLeft - figs[0].offsetLeft : tr.clientWidth;
-    const go = d => tr.scrollBy({ left: d * step(), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-    prev.addEventListener('click', () => go(-1));
-    next.addEventListener('click', () => go(1));
+  const figs = tr ? [...tr.querySelectorAll('figure')] : [], n = figs.length;
+  if (n > 3) {
+    const bar = tr.closest('.quotes').querySelector('.q-bar'), dots = bar.querySelector('.q-dots');
+    const copy = f => { const c = f.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.querySelectorAll('img').forEach(i => i.loading = 'eager'); return c; };
+    tr.prepend(...figs.map(copy)); tr.append(...figs.map(copy));
+    const calm = matchMedia('(prefers-reduced-motion: reduce)');
+    const step = () => figs[1].getBoundingClientRect().left - figs[0].getBoundingClientRect().left;
+    const at = () => Math.round(tr.scrollLeft / (step() || 1));
+    let want = null, touching = false, idle, shown = n;
+    const jump = i => tr.scrollTo({ left: i * step(), behavior: 'instant' });
+    /* keep the position inside the middle set */
+    const centre = () => {
+      const i = at(), k = i < n ? 1 : i >= 2 * n ? -1 : 0;
+      if (k) { tr.scrollTo({ left: tr.scrollLeft + k * n * step(), behavior: 'instant' }); if (want !== null) want += k * n; }
+    };
+    const to = i => { want = i; tr.scrollTo({ left: i * step(), behavior: calm.matches ? 'instant' : 'smooth' }); };
+    const go = d => { centre(); to((want === null ? at() : want) + d); };
+    dots.innerHTML = figs.map((_, i) => `<button type="button" aria-label="Quote ${i + 1} of ${n}"></button>`).join('');
+    const db = [...dots.children];
+    db.forEach((b, i) => b.addEventListener('click', () => { centre(); to(n + i); }));
+    const sync = () => { shown = at(); db.forEach((b, j) => b.classList.toggle('on', j === shown % n)); };
+    const rest = () => { if (touching) return; want = null; centre(); sync(); };
+    const later = () => { clearTimeout(idle); idle = setTimeout(rest, 140); };
+    bar.querySelector('.q-prev').addEventListener('click', () => go(-1));
+    bar.querySelector('.q-next').addEventListener('click', () => go(1));
     tr.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); go(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); } });
-    let db = [];
-    const build = k => {
-      if (db.length === k) return;
-      dots.innerHTML = Array.from({ length: k }, (_, i) => `<button type="button" aria-label="Quotes, position ${i + 1}"></button>`).join('');
-      db = [...dots.children];
-      db.forEach((b, i) => b.addEventListener('click', () => tr.scrollTo({ left: i * step(), behavior: 'smooth' })));
-    };
-    const sync = () => {
-      const over = tr.scrollWidth - tr.clientWidth > 4;
-      build(over ? Math.round((tr.scrollWidth - tr.clientWidth) / (step() || 1)) + 1 : 0);
-      nav.hidden = dots.hidden = !over;
-      const i = Math.round(tr.scrollLeft / (step() || 1));
-      db.forEach((b, j) => b.classList.toggle('on', j === i));
-      prev.disabled = tr.scrollLeft < 4;
-      next.disabled = tr.scrollLeft > tr.scrollWidth - tr.clientWidth - 4;
-    };
-    tr.addEventListener('scroll', sync, { passive: true });
-    addEventListener('resize', sync);
-    sync();
+    tr.addEventListener('scroll', () => { sync(); later(); }, { passive: true });
+    tr.addEventListener('touchstart', () => { touching = true; want = null; }, { passive: true });
+    ['touchend', 'touchcancel'].forEach(t => tr.addEventListener(t, () => { touching = false; later(); }, { passive: true }));
+    let w = innerWidth;
+    addEventListener('resize', () => { if (innerWidth !== w) { w = innerWidth; want = null; jump(n + shown % n); } });
+    bar.hidden = false;
+    jump(n); sync();
   }
 }
 /* same row heights across the three cards on wide screens */
